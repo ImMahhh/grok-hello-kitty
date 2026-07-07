@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Kitty World 🌸</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --pink: #ff69b4;
+            --light-pink: #ffc1e3;
+            --hot-pink: #ff1493;
+            --baby-pink: #ffb6c1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe4f3 0%, #ffd1e8 50%, #ff9ed9 100%);
+            color: #333;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Laços decorativos */
+        .bow {
+            position: absolute;
+            width: 70px;
+            height: 45px;
+            background: linear-gradient(var(--pink), var(--hot-pink));
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 6px 15px rgba(255, 20, 147, 0.3);
+            z-index: 10;
+        }
+
+        .bow::before, .bow::after {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: var(--hot-pink);
+            border-radius: 50%;
+            top}

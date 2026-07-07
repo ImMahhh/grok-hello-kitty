@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Kitty World 🌸</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Poppins:wght@300;400&display=swap');
+        
+        :root {
+            --pink: #ff69b4;
+            --light-pink: #ffc1e3;
+            --hot-pink: #ff1493;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe4f3 0%, #ffd1e8 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .bow {
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            background: var(--pink);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .bow::before, .bow::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--hot-pink);
+            border-radius: 50%;
+            top: -10px;
+        }
+        
+        .bow::before { left: -15px; }
+        .bow::after { right: -15px; }
+        
+        header {
+            background: linear-gradient(to right, #ff69b4, #ff1493);
+            color: white;
+            padding: 20px 0;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 4.5rem;
+            color: white;
+            text-shadow: 4px 4px 0 #ff1493;
+            margin-bottom: 20px;
+        }
+        
+        .sticker {
+            display: inline-block;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+            font-size: 1.2rem;
+            margin: 10px;
+            transform: rotate(-8deg);
+            transition: all 0.3s;
+            border: 4px solid #ff69b4;
+        }
+        
+        .sticker:hover {
+            transform: rotate(5deg) scale(1.1);
+        }
+        
+        nav {
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(255,105,180,0.2);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--hot-pink);
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        nav a:hover {
+            color: #ff1493;
+            transform: scale(1.1);
+        }
+        
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .pink-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pink-card::before {
+            content: "🎀";
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            top: -20px;
+            right: -20px;
+        }
+        
+        h2 {
+            font-family: 'Comic Neue', cursive;
+            color: var(--hot-pink);
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .gallery img {
+            width: 280px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: 0.4s;
+            border: 8px solid #ffe4f3;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+        
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        
+        .friend-card {
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(255,105,180,0.15);
+            transition: 0.3s;
+        }
+        
+        .friend-card:hover {
+            transform: translateY(-15px);
+        }
+        
+        footer {
+            background: #ff1493;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        
+        .heart {
+            color: #fff;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        .vs-code-note {
+            background: #1e1e1e;
+            color: #00ff9d;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 20px 0;
+            border-left: 5px solid #ff69b4;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="bow" style="top: 20px; left: 15%;"></div>
+        <div class="bow" style="top: 30px; right: 20%; transform: rotate(30deg);"></div>
+        
+        <h1>Hello Kitty 🌸</h1>
+        <p style="font-size: 1.5rem;">A gatinha mais fofa do mundo!</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#historia">História</a></li>
+            <li><a href="#biografia">Biografia</a></li>
+            <li><a href="#criacao">Criação</a></li>
+            <li><a href="#caracteristicas">Características</a></li>
+            <li><a href="#amigos">Amigos</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero" style="background: url('https://picsum.photos/id/1015/2000/800') center/cover; position: relative;">
+        <div style="background: rgba(255,105,180,0.75); padding: 60px 20px; border-radius: 40px; max-width: 800px; margin: 0 auto;">
+            <span class="sticker">Hello Kitty 💖</span>
+            <span class="sticker">Sanrio 1974 🎀</span>
+            <span class="sticker">Kawaii Forever 🌸</span>
+        </div>
+    </div>
+
+    <section id="historia">
+        <div class="pink-card">
+            <h2>📖 A História da Hello Kitty</h2>
+            <p>Hello Kitty foi criada em 1974 pela empresa japonesa Sanrio. Ela se tornou um ícone global da cultura kawaii (fofa) e é amada por milhões de pessoas em todo o mundo. Seu design simples e fofo conquistou corações de crianças e adultos.</p>
+            <p style="margin-top: 20px;">Hoje, Hello Kitty aparece em roupas, acessórios, filmes, jogos e muito mais. Ela representa amizade, gentileza e positividade.</p>
+        </div>
+    </section>
+
+    <section id="biografia" style="background: #ffe4f3;">
+        <div class="pink-card">
+            <h2>👩‍🦰 Biografia</h2>
+            <p><strong>Nome:</strong> Hello Kitty (Kitty White)</p>
+            <p><strong>Aniversário:</strong> 1º de novembro</p>
+            <p><strong>Altura:</strong> 5 maçãs</p>
+            <p><strong>Peso:</strong> 3 maçãs</p>
+            <p><strong>Tipo sanguíneo:</strong> A</p>
+            <p><strong>Família:</strong> Mora em Londres com papai, mamãe e sua irmã gêmea Mimmy.</p>
+            <p>Ela adora fazer bolos, ler, tocar piano e passar tempo com os amigos!</p>
+        </div>
+    </section>
+
+    <section id="criacao">
+        <div class="pink-card">
+            <h2>✨ Como Foi Criada</h2>
+            <p>A Hello Kitty foi criada por Yuko Shimizu, designer da Sanrio. A motivação principal era criar um personagem fofo, simples e universal que transmitisse boas vibrações e amizade. O nome "Hello Kitty" veio da ideia de uma gatinha amigável que sempre diz "olá!" para todo mundo.</p>
+            <div class="vs-code-note">
+                /* Motivação da Sanrio: Espalhar felicidade através de personagens kawaii */
+            </div>
+            <p>Ela foi lançada inicialmente em produtos de papelaria e rapidamente se tornou um fenômeno mundial.</p>
+        </div>
+    </section>
+
+    <section id="caracteristicas">
+        <div class="pink-card">
+            <h2>🎀 Características Marcantes</h2>
+            <ul style="font-size: 1.3rem; line-height: 2.2;">
+                <li>🌸 Gata branca estilo Bobtail japonês</li>
+                <li>🎀 Laço vermelho clássico na orelha esquerda (mas ama laços rosa também!)</li>
+                <li>👀 Olhos pretos grandes e expressivos</li>
+                <li>😺 Sem boca visível (para que as pessoas projetem suas próprias emoções nela)</li>
+                <li>👕 Camiseta amarela + macacão azul (look clássico)</li>
+                <li>💖 Personalidade: gentil, otimista, amorosa e um pouco atrapalhada</li>
+            </ul>
+            
+            <div class="gallery" style="margin-top: 40px;">
+                <img src="https://picsum.photos/id/1015/600/400" alt="Hello Kitty Clássica">
+                <img src="https://picsum.photos/id/1027/600/400" alt="Hello Kitty Rosa">
+                <img src="https://picsum.photos/id/201/600/400" alt="Hello Kitty com Laço">
+            </div>
+        </div>
+    </section>
+
+    <section id="amigos" style="background: #ffe4f3;">
+        <div class="pink-card">
+            <h2>👥 Amigos da Sanrio</h2>
+            <div class="friends-grid">
+                <div class="friend-card">
+                    <h3>Mimmy White</h3>
+                    <p>Irmã gêmea. Usa laço amarelo na orelha direita.</p>
+                </div>
+                <div class="friend-card">
+                    <h3>Dear Daniel</h3>
+                    <p>Melhor amigo e namorado de infância.</p>
+                </div>
+                <div class="friend-card">
+                    <h3>My Melody</h3>
+                    <p>Coelhinha rosa super doce.</p>
+                </div>
+                <div class="friend-card">
+                    <h3>Kuromi</h3>
+                    <p>Coelhinha punk com crânio no chapéu.</p>
+                </div>
+                <div class="friend-card">
+                    <h3>Cinnamoroll</h3>
+                    <p>Cachorrinho fofo com orelhas longas.</p>
+                </div>
+                <div class="friend-card">
+                    <h3>Badtz-Maru</h3>
+                    <p>Pinguim rebelde e engraçado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="font-size: 2rem;">Feito com muito 💖 e laços rosa para você!</p>
+        <p>© 1974-2026 Sanrio • Este site foi criado com carinho em código puro</p>
+        <p class="heart">🌸 Hello Kitty te ama! 🌸</p>
+    </footer>
+
+    <script>
+        // Efeito de stickers flutuantes
+        function createSticker() {
+            const sticker = document.createElement('div');
+            sticker.textContent = ['🎀', '🌸', '🐱', '💖'][Math.floor(Math.random()*4)];
+            sticker.style.position = 'fixed';
+            sticker.style.fontSize = '30px';
+            sticker.style.left = Math.random() * 100 + 'vw';
+            sticker.style.top = '-50px';
+            sticker.style.zIndex = '999';
+            sticker.style.opacity = '0.7';
+            sticker.style.transition = 'all 12s linear';
+            document.body.appendChild(sticker);
+            
+            setTimeout(() => {
+                sticker.style.top = '110vh';
+                sticker.style.transform = `rotate(${Math.random()*360}deg)`;
+            }, 100);
+            
+            setTimeout(() => sticker.remove(), 15000);
+        }
+        
+        setInterval(createSticker, 800);
+        
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
